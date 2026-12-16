@@ -73,8 +73,9 @@ export default function Header({ guideMenus = {} }: { guideMenus?: { movie?: Men
         </a>
       )}
       <header className={`fixed inset-x-0 ${SITE.announce.on && SITE.announce.text ? "top-9" : "top-0"} z-50 flex items-center gap-4 px-[5vw] py-3.5 transition-all duration-300 lg:px-[4vw] ${solid ? "bg-bg/90 shadow-[0_1px_0_var(--line)] backdrop-blur-xl" : "bg-gradient-to-b from-black/70 to-transparent"}`}>
-        <button onClick={() => setDrawer(true)} aria-label="أقسام الموقع" className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl glass active:scale-90 lg:hidden"><Ic k="menu" s={24} /></button>
-        <Link href={landing ? "/" : "/home/"} aria-label={SITE.brand.name}><Logo size={22} /></Link>
+        {!landing && <Link href="/search" aria-label="بحث" className="hbtn sm:hidden"><Ic k="search" s={22} /></Link>}
+        <button onClick={() => setDrawer(true)} aria-label="أقسام الموقع" className={`hbtn lg:hidden ${landing ? "" : "max-sm:order-last max-sm:mr-auto"}`}><Ic k="menu" s={22} /></button>
+        <Link href={landing ? "/" : "/home/"} aria-label={SITE.brand.name} className={landing ? "" : "max-sm:absolute max-sm:left-1/2 max-sm:-translate-x-1/2"}><Logo size={22} /></Link>
         <nav className={`mx-auto hidden items-center gap-1 rounded-full glass p-1.5 ${landing ? "" : "lg:flex"}`}>
           {links.map((l) => {
             const on = path.startsWith(l.href.replace(/\/$/, ""));
@@ -111,7 +112,7 @@ export default function Header({ guideMenus = {} }: { guideMenus?: { movie?: Men
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="بحث"
             className="w-52 rounded-full glass px-5 py-2.5 text-sm outline-none transition-all focus:w-72 focus:ring-2 focus:ring-brand" />
         </form>
-        <Link href="/profiles/" aria-label="الملف الشخصي" title={profile?.name ?? "الملفات الشخصية"} className="mr-auto shrink-0 rounded-[14px] ring-2 ring-white/20 transition hover:scale-110 hover:ring-brand sm:mr-0"><Avatar p={profile} size={42} /></Link>
+        <Link href="/profiles/" aria-label="الملف الشخصي" title={profile?.name ?? "الملفات الشخصية"} className="mr-auto hidden shrink-0 rounded-[14px] ring-2 ring-white/20 transition hover:scale-110 hover:ring-brand sm:mr-0 sm:block"><Avatar p={profile} size={42} /></Link>
         </>}
       </header>
 

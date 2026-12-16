@@ -141,3 +141,15 @@ details.faq[open] { box-shadow: 0 0 0 1px var(--brand), 0 20px 50px -20px var(--
 .fan-on { box-shadow: 0 40px 80px -20px rgba(0,0,0,.9), 0 0 0 2px var(--brand), 0 0 60px -10px var(--brand) !important; }
 @keyframes fanProgress { from { width: 0; } to { width: 100%; } }
 .fan-progress { animation: fanProgress 4.5s linear both; }
+
+/* round header buttons (phone) */
+@layer components {
+  .hbtn { display: grid; height: 46px; width: 46px; flex-shrink: 0; place-items: center; border-radius: 9999px; background: rgb(8 12 26 / .45); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); backdrop-filter: blur(12px); transition: transform .2s; }
+  .hbtn:active { transform: scale(.9); }
+}
+
+/* phone: collection chips — smooth swipe, soft edges */
+.chips { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(to left, transparent, #000 5vw, #000 calc(100% - 9vw), transparent); }
+.chip { background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 16%, #121a33), #0f1630); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 35%, transparent); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.chip:active { transform: scale(.94); }
+.chip:hover { box-shadow: inset 0 0 0 1px var(--tone), 0 8px 24px -10px var(--tone); }

@@ -43,7 +43,7 @@ export default function Home() {
   return (
     <main>
       <Hero items={heroes} />
-      <div className="relative z-10 -mt-6 pt-2">
+      <div className="relative z-10 pt-3 lg:-mt-6 lg:pt-2">
         <SectionChips />
         {SITE.home.sections.filter((s) => s.on).map((s) => render(s.id, s.title))}
       </div>
