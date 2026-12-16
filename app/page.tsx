@@ -53,9 +53,10 @@ export default function Landing() {
     <main className="overflow-hidden">
       {/* hero */}
       <section className="relative grid min-h-[100svh] place-items-center px-[5vw] pb-20 pt-28 text-center">
-        <div className="absolute inset-0"><Backdrop t={heroT} /></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-bg/40" />
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_100%,color-mix(in_srgb,var(--brand2)_35%,transparent),transparent)]" />
+        <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_45%,transparent_92%)]"><Backdrop t={heroT} /></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-bg/50 via-bg/55 to-bg" />
+        <div className="absolute inset-x-0 bottom-0 h-[55%] bg-[radial-gradient(55%_60%_at_50%_100%,color-mix(in_srgb,var(--brand2)_22%,transparent),transparent)]" />
+        <div className="absolute inset-x-0 -bottom-px h-40 bg-gradient-to-b from-transparent to-bg" />
         <div className="relative z-10 mx-auto max-w-4xl">
           <span className="fade-up mb-6 inline-flex items-center gap-2 rounded-full glass px-5 py-2 text-sm font-bold"><i className="pulse h-2.5 w-2.5 rounded-full bg-brand" />{SITE.brand.slogan}</span>
           <h1 className="fade-up text-[2.4rem] font-black leading-[1.3] drop-shadow-[0_6px_30px_rgba(0,0,0,.8)] sm:text-6xl lg:text-7xl" style={{ animationDelay: "120ms" }}>
