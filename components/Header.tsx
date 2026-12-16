@@ -104,7 +104,7 @@ export default function Header({ guideMenus = {} }: { guideMenus?: { movie?: Men
         {landing ? (
           <div className="mr-auto flex items-center gap-2">
             <Link href="/home/" className="hidden rounded-full px-5 py-2.5 font-bold text-white/85 transition hover:bg-white/10 sm:block">تصفّح</Link>
-            <Link href="/profiles/" className="sheen rounded-full bg-gradient-to-l from-brand to-brand2 px-5 py-2.5 font-black text-[#04120f] shadow-[0_8px_30px_-8px_var(--brand)] transition hover:scale-105">ابدأ المشاهدة</Link>
+            <Link href="/profiles/" className="sheen whitespace-nowrap rounded-full bg-gradient-to-l from-brand to-brand2 px-4 py-2 text-sm font-black text-[#04120f] sm:px-5 sm:py-2.5 sm:text-base shadow-[0_8px_30px_-8px_var(--brand)] transition hover:scale-105">ابدأ المشاهدة</Link>
           </div>
         ) : <>
         <form onSubmit={go} className="mr-auto hidden sm:block lg:mr-0">

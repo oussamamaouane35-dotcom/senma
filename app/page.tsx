@@ -59,15 +59,15 @@ export default function Landing() {
         <div className="absolute inset-x-0 -bottom-px h-40 bg-gradient-to-b from-transparent to-bg" />
         <div className="relative z-10 mx-auto max-w-4xl">
           <span className="fade-up mb-6 inline-flex items-center gap-2 rounded-full glass px-5 py-2 text-sm font-bold"><i className="pulse h-2.5 w-2.5 rounded-full bg-brand" />{SITE.brand.slogan}</span>
-          <h1 className="fade-up text-[2.4rem] font-black leading-[1.3] drop-shadow-[0_6px_30px_rgba(0,0,0,.8)] sm:text-6xl lg:text-7xl" style={{ animationDelay: "120ms" }}>
+          <h1 className="fade-up text-[clamp(1.85rem,8.5vw,2.4rem)] font-black leading-[1.35] drop-shadow-[0_6px_30px_rgba(0,0,0,.8)] sm:text-6xl lg:text-7xl" style={{ animationDelay: "120ms" }}>
             {L.title.split(/(…|\.\.\.)/)[0]}<span className="grad-text">{L.title.includes("…") ? "…" + L.title.split("…").slice(1).join("…") : ""}</span>
           </h1>
           <p className="fade-up mx-auto mt-6 max-w-2xl text-lg leading-9 text-white/90 sm:text-xl" style={{ animationDelay: "240ms" }}>{L.subtitle}</p>
           <div className="fade-up mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "360ms" }}>
-            <Link href="/profiles/" className="sheen flex items-center gap-3 rounded-full bg-gradient-to-l from-brand to-brand2 px-9 py-4 text-lg font-black text-[#04120f] shadow-[0_14px_50px_-10px_var(--brand)] transition hover:scale-105">
+            <Link href="/profiles/" className="sheen flex items-center gap-3 rounded-full bg-gradient-to-l from-brand to-brand2 px-7 py-3.5 text-base font-black text-[#04120f] shadow-[0_14px_50px_-10px_var(--brand)] sm:px-9 sm:py-4 sm:text-lg transition hover:scale-105">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.7L10 4.3a1 1 0 0 0-1.5.9Z" /></svg>{L.cta}
             </Link>
-            <Link href="/home/" className="rounded-full glass px-8 py-4 text-lg font-bold transition hover:bg-white/15">{L.cta2}</Link>
+            <Link href="/home/" className="rounded-full glass px-6 py-3.5 text-base font-bold transition hover:bg-white/15 sm:px-8 sm:py-4 sm:text-lg">{L.cta2}</Link>
           </div>
           <a href="#features" aria-label="اكتشف المزيد" className="fade-up mx-auto mt-12 flex w-fit flex-col items-center gap-2 text-white/70 transition hover:text-white" style={{ animationDelay: "600ms" }}>
             <span className="flex h-11 w-7 justify-center rounded-full border-2 border-current pt-2"><i className="scroll-dot h-2 w-1 rounded-full bg-brand" /></span>
@@ -106,15 +106,15 @@ export default function Landing() {
               return (
                 <Reveal key={k} delay={(i % 3) * 80}>
                   <Link href={`/collection/${k}/`} style={{ "--tone": tone } as React.CSSProperties}
-                    className="world group relative flex h-52 overflow-hidden rounded-[1.75rem] p-5 ring-1 ring-white/10 transition duration-500 hover:-translate-y-2 hover:ring-[var(--tone)]">
+                    className="world group relative flex min-h-52 overflow-hidden rounded-[1.75rem] p-5 ring-1 ring-white/10 transition duration-500 hover:-translate-y-2 hover:ring-[var(--tone)]">
                     <i className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[var(--tone)] opacity-25 blur-3xl transition duration-700 group-hover:opacity-50" />
-                    <div className="relative z-10 flex w-[54%] flex-col">
+                    <div className="relative z-10 flex w-[60%] flex-col xl:w-[56%]">
                       <span className="grid h-11 w-11 place-items-center rounded-2xl text-[#04120f] shadow-[0_8px_24px_-8px_var(--tone)]" style={{ background: "var(--tone)" }}><Icon n={ic} size={22} /></span>
-                      <h3 className="mt-3 text-xl font-black leading-snug">{l.label}</h3>
-                      <p className="mt-1 line-clamp-2 text-[13px] leading-6 text-white/65">{BLURB[k] ?? ""}</p>
+                      <h3 className="mt-3 text-lg font-black leading-snug sm:text-xl">{l.label}</h3>
+                      <p className="mb-3 mt-1 line-clamp-2 text-[13px] leading-6 text-white/65">{BLURB[k] ?? ""}</p>
                       <span className="mt-auto flex items-center gap-1.5 text-sm font-black" style={{ color: "var(--tone)" }}>{l.ids.length} عمل<Icon n="chevron" size={16} /></span>
                     </div>
-                    <div className="world-stack absolute bottom-0 left-2 top-0 w-[40%]">
+                    <div className="world-stack absolute bottom-0 left-2 top-0 w-[36%] xl:w-[40%]">
                       {pics.map((x, j) => (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img key={x.id} src={x.poster} alt="" loading="lazy" style={{ "--j": j } as React.CSSProperties}

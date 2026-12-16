@@ -51,8 +51,8 @@ export default function TitleView({ t, related }: { t: Title; related: Title[] }
               {(t.credits ?? []).map((c, i) => <span key={c} className="flex items-center gap-2">{i > 0 && <b className="text-brand">•</b>}{c}</span>)}
             </p>
             <div className="fade-up flex items-center gap-3" style={D(480)}>
-              <Link href={play} className="sheen flex flex-1 items-center justify-center gap-3 rounded-full bg-gradient-to-l from-brand to-[#7df7e2] px-8 py-4 text-lg font-black text-[#04120f] shadow-[0_14px_50px_-10px_rgba(45,245,208,.75)] transition hover:scale-[1.04] sm:flex-none sm:px-12">
-                <Icon n="play" size={24} />{p && p < 96 ? "أكمل المشاهدة" : "شاهد الآن"}{isSeries && <span className="rounded-full bg-black/15 px-2.5 py-0.5 text-sm">ح {nextEp}</span>}
+              <Link href={play} className="sheen flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-l from-brand to-[#7df7e2] px-5 py-3.5 text-base font-black sm:gap-3 sm:py-4 sm:text-lg text-[#04120f] shadow-[0_14px_50px_-10px_rgba(45,245,208,.75)] transition hover:scale-[1.04] sm:flex-none sm:px-12">
+                <Icon n="play" size={24} />{p && p < 96 ? "أكمل المشاهدة" : "شاهد الآن"}{isSeries && <span className="shrink-0 rounded-full bg-black/15 px-2 py-0.5 text-xs sm:text-sm">ح {nextEp}</span>}
               </Link>
               <button onClick={() => toggle(t.id)} aria-label="قائمتي" className={`grid h-14 w-14 shrink-0 place-items-center rounded-full glass transition hover:scale-110 ${on ? "bg-brand! text-[#04120f]" : ""}`}><Icon n={on ? "check" : "plus"} size={24} /></button>
               <Link href={`${play}#download`} aria-label="تحميل" className="grid h-14 w-14 shrink-0 place-items-center rounded-full glass transition hover:scale-110 hover:bg-white/20"><Icon n="download" size={24} /></Link>
