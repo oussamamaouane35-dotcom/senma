@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CATS, type Title } from "@/lib/catalog";
 import Thumb from "./Thumb";
-import Art from "./Art";
+import Backdrop from "./Backdrop";
+import { watchHref } from "@/lib/links";
 import Icon from "./Icon";
 import { useList } from "./ListProvider";
 
@@ -12,7 +13,6 @@ const D = (n: number) => ({ animationDelay: `${n}ms` });
 export default function Hero({ items }: { items: Title[] }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [ready, setReady] = useState<string | null>(null);
   const { has, toggle } = useList();
   const t = items[i];
 
@@ -27,14 +27,7 @@ export default function Hero({ items }: { items: Title[] }) {
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {/* backdrop: animated art + video on top once it plays */}
       <div key={t.id} className="absolute inset-0 fade-in-slow">
-        <div className="kenburns absolute inset-0">
-          <Art hue={t.hue} big letter={t.title.trim()[0]} />
-          <video
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${ready === t.id ? "opacity-100" : "opacity-0"}`}
-            src={`${t.video}#t=${t.thumbAt}`} autoPlay muted loop playsInline preload="auto"
-            onPlaying={() => setReady(t.id)}
-          />
-        </div>
+        <Backdrop t={t} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-transparent lg:bg-gradient-to-l lg:from-bg/95 lg:via-bg/40" />
       <div className="absolute inset-0 hidden bg-gradient-to-t from-bg via-transparent to-bg/60 lg:block" />
@@ -48,15 +41,15 @@ export default function Hero({ items }: { items: Title[] }) {
         <p className="fade-up mb-3 text-[13px] font-extrabold tracking-[0.3em] text-brand" style={D(180)}>{t.en.toUpperCase()}</p>
         <p className="fade-up mb-2 text-lg font-extrabold text-white sm:text-xl" style={D(260)}>{t.tagline}</p>
         <p className="fade-up mb-3 flex flex-wrap items-center gap-2 text-[15px] font-semibold text-white/85" style={D(340)}>
-          {t.year}<b className="text-brand">•</b>{CATS[t.cat].label}<b className="text-brand">•</b>{t.runtime}<span className="rounded border border-white/40 px-1.5 text-xs">HD</span>
+          {t.kind === "series" ? "مسلسل" : "فيلم"}<b className="text-brand">•</b>{t.year}<b className="text-brand">•</b>{CATS[t.cat].label}<b className="text-brand">•</b>{t.runtime}<span className="rounded border border-white/40 px-1.5 text-xs">HD</span>
         </p>
         <p className="fade-up mb-6 line-clamp-3 max-w-xl text-base leading-8 text-white/90" style={D(420)}>{t.desc}</p>
         <div className="fade-up flex items-center gap-3" style={D(520)}>
-          <Link href={`/watch/${t.id}`} className="sheen flex flex-1 items-center justify-center gap-3 rounded-full bg-white px-8 py-3.5 text-lg font-black text-[#07101c] shadow-[0_10px_40px_-8px_rgba(45,245,208,.6)] transition hover:scale-105 sm:flex-none sm:px-10">
+          <Link href={watchHref(t, t.kind === "series" ? 1 : undefined)} className="sheen flex flex-1 items-center justify-center gap-3 rounded-full bg-white px-8 py-3.5 text-lg font-black text-[#07101c] shadow-[0_10px_40px_-8px_rgba(45,245,208,.6)] transition hover:scale-105 sm:flex-none sm:px-10">
             <Icon n="play" size={24} /> شاهد الآن
           </Link>
           <button onClick={() => toggle(t.id)} aria-label="قائمتي" className={`grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full glass text-2xl transition hover:scale-110 ${has(t.id) ? "bg-brand! text-[#04120f]" : ""}`}><Icon n={has(t.id) ? "check" : "plus"} size={24} /></button>
-          <Link href={`/watch/${t.id}#download`} aria-label="تحميل" className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full glass text-xl transition hover:scale-110 sm:w-auto sm:gap-2 sm:px-6 sm:text-base sm:font-bold"><Icon n="download" size={22} /><span className="hidden sm:inline">تحميل</span></Link>
+          <Link href={`${watchHref(t, t.kind === "series" ? 1 : undefined)}#download`} aria-label="تحميل" className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full glass text-xl transition hover:scale-110 sm:w-auto sm:gap-2 sm:px-6 sm:text-base sm:font-bold"><Icon n="download" size={22} /><span className="hidden sm:inline">تحميل</span></Link>
         </div>
       </div>
 

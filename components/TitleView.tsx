@@ -4,31 +4,33 @@ import Link from "next/link";
 import Icon from "./Icon";
 import DownloadList from "./DownloadList";
 import { CATS, type Title } from "@/lib/catalog";
-import Art from "./Art";
+import Backdrop from "./Backdrop";
+import Episodes from "./Episodes";
+import { episodeTitle } from "@/lib/catalog";
+import { watchHref } from "@/lib/links";
 import Rail from "./Rail";
 import AdSlot from "./AdSlot";
 import Share from "./Share";
 import { useList } from "./ListProvider";
 
-const TABS = ["ذات صلة", "التحميل", "التفاصيل"] as const;
+const TABS = ["الحلقات", "ذات صلة", "التحميل", "التفاصيل"] as const;
 const D = (n: number) => ({ animationDelay: `${n}ms` });
 
 export default function TitleView({ t, related }: { t: Title; related: Title[] }) {
-  const [tab, setTab] = useState<(typeof TABS)[number]>("ذات صلة");
-  const [ready, setReady] = useState(false);
+  const isSeries = t.kind === "series" && !!t.episodes?.length;
+  const tabs = TABS.filter((x) => x !== "الحلقات" || isSeries);
+  const [tab, setTab] = useState<(typeof TABS)[number]>(isSeries ? "الحلقات" : "ذات صلة");
   const { has, toggle, progress } = useList();
   const on = has(t.id);
-  const p = progress[t.id];
+  const nextEp = isSeries ? (t.episodes!.find((e) => (progress[`${t.id}-e${e.n}`] ?? 0) < 96) ?? t.episodes![0]).n : undefined;
+  const p = isSeries ? progress[`${t.id}-e${nextEp}`] : progress[t.id];
+  const play = watchHref(t, nextEp);
 
 
   return (
     <main>
       <section className="relative min-h-[100svh] overflow-hidden pb-6 lg:min-h-[92vh]">
-        <div className="kenburns absolute inset-0">
-          <Art hue={t.hue} big letter={t.title.trim()[0]} />
-          <video className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}
-            src={`${t.video}#t=${t.thumbAt}`} autoPlay muted loop playsInline preload="auto" onPlaying={() => setReady(true)} />
-        </div>
+        <Backdrop t={t} />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-transparent lg:bg-gradient-to-l lg:from-bg/95 lg:via-bg/35" />
         <div className="absolute inset-0 hidden bg-gradient-to-t from-bg via-transparent to-transparent lg:block" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/70 to-transparent" />
@@ -39,7 +41,7 @@ export default function TitleView({ t, related }: { t: Title; related: Title[] }
             <p className="fade-up mb-5 text-sm font-extrabold tracking-[0.4em] text-brand" style={D(80)}>{t.en.toUpperCase()}</p>
             <p className="fade-up mb-3 text-xl font-extrabold" style={D(150)}>{t.tagline}</p>
             <p className="fade-up mb-4 flex flex-wrap items-center gap-2.5 text-[15px] font-bold" style={D(220)}>
-              <span>فيلم</span><b className="text-brand">•</b><span>{CATS[t.cat].label}</span><b className="text-brand">•</b><span>{t.year}</span><b className="text-brand">•</b><span>{t.runtime}</span>
+              <span className={isSeries ? "text-[#ff7aa8]" : "text-brand"}>{isSeries ? "مسلسل" : "فيلم"}</span><b className="text-brand">•</b><span>{CATS[t.cat].label}</span><b className="text-brand">•</b><span>{t.year}</span><b className="text-brand">•</b><span>{t.runtime}</span>
               <span className="rounded border border-white/50 px-1.5 text-xs">HD</span>
             </p>
             <p className="fade-up mb-4 flex flex-wrap gap-2" style={D(280)}>{(t.genres ?? []).map((g) => <span key={g} className="rounded-full glass px-3.5 py-1 text-sm font-semibold">{g}</span>)}</p>
@@ -48,11 +50,11 @@ export default function TitleView({ t, related }: { t: Title; related: Title[] }
               {(t.credits ?? []).map((c, i) => <span key={c} className="flex items-center gap-2">{i > 0 && <b className="text-brand">•</b>}{c}</span>)}
             </p>
             <div className="fade-up flex items-center gap-3" style={D(480)}>
-              <Link href={`/watch/${t.id}`} className="sheen flex flex-1 items-center justify-center gap-3 rounded-full bg-gradient-to-l from-brand to-[#7df7e2] px-8 py-4 text-lg font-black text-[#04120f] shadow-[0_14px_50px_-10px_rgba(45,245,208,.75)] transition hover:scale-[1.04] sm:flex-none sm:px-12">
-                <Icon n="play" size={24} />{p && p < 96 ? "أكمل المشاهدة" : "شاهد الآن"}
+              <Link href={play} className="sheen flex flex-1 items-center justify-center gap-3 rounded-full bg-gradient-to-l from-brand to-[#7df7e2] px-8 py-4 text-lg font-black text-[#04120f] shadow-[0_14px_50px_-10px_rgba(45,245,208,.75)] transition hover:scale-[1.04] sm:flex-none sm:px-12">
+                <Icon n="play" size={24} />{p && p < 96 ? "أكمل المشاهدة" : "شاهد الآن"}{isSeries && <span className="rounded-full bg-black/15 px-2.5 py-0.5 text-sm">ح {nextEp}</span>}
               </Link>
               <button onClick={() => toggle(t.id)} aria-label="قائمتي" className={`grid h-14 w-14 shrink-0 place-items-center rounded-full glass transition hover:scale-110 ${on ? "bg-brand! text-[#04120f]" : ""}`}><Icon n={on ? "check" : "plus"} size={24} /></button>
-              <Link href={`/watch/${t.id}#download`} aria-label="تحميل" className="grid h-14 w-14 shrink-0 place-items-center rounded-full glass transition hover:scale-110 hover:bg-white/20"><Icon n="download" size={24} /></Link>
+              <Link href={`${play}#download`} aria-label="تحميل" className="grid h-14 w-14 shrink-0 place-items-center rounded-full glass transition hover:scale-110 hover:bg-white/20"><Icon n="download" size={24} /></Link>
             </div>
           </div>
         </div>
@@ -60,16 +62,17 @@ export default function TitleView({ t, related }: { t: Title; related: Title[] }
 
       <section className="relative z-10 -mt-24 pb-10 lg:-mt-28">
         <div className="mx-[4vw] mb-8 flex gap-7 border-b border-line">
-          {TABS.map((x) => (
+          {tabs.map((x) => (
             <button key={x} onClick={() => setTab(x)} className={`relative pb-3 text-xl font-black transition ${tab === x ? "text-brand" : "text-white/55 hover:text-white"}`}>
               {x}{tab === x && <i className="absolute inset-x-0 -bottom-px h-[3px] rounded bg-brand" />}
             </button>
           ))}
         </div>
+        {tab === "الحلقات" && isSeries && <div className="mx-[4vw]"><Episodes t={t} /></div>}
         {tab === "ذات صلة" && <><div className="mx-[4vw] mb-6"><AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_RELATED} /></div><Rail title="قد يعجبك أيضاً" items={related} /></>}
         {tab === "التفاصيل" && (
           <dl className="mx-[4vw] grid max-w-3xl gap-3 sm:grid-cols-2">
-            {[["الاسم", t.title], ["الاسم الأصلي", t.en], ["التصنيف", CATS[t.cat].label], ["السنة", String(t.year)], ["المدة", t.runtime], ["الجودة", "HD"], ["الترخيص", "Creative Commons"]].map(([k, v]) => (
+            {[["الاسم", t.title], ["الاسم الأصلي", t.en], ["التصنيف", CATS[t.cat].label], ["السنة", String(t.year)], [isSeries ? "الحلقات" : "المدة", t.runtime], ["النوع", isSeries ? "مسلسل" : "فيلم"], ["الجودة", "HD"], ["الترخيص", "Creative Commons"]].map(([k, v]) => (
               <div key={k} className="rounded-2xl glass px-5 py-4"><dt className="text-sm text-mut">{k}</dt><dd className="text-lg font-extrabold">{v}</dd></div>
             ))}
           </dl>
@@ -80,7 +83,9 @@ export default function TitleView({ t, related }: { t: Title; related: Title[] }
             <div>
               <h3 className="mb-1 text-2xl font-black">تحميل {t.title}</h3>
               <p className="mb-5 text-mut">الملفات مفتوحة الترخيص ويمكنك حفظها ومشاركتها مع ذكر المصدر.</p>
-              <DownloadList t={t} />
+              {isSeries ? (
+                <div className="space-y-8">{t.episodes!.map((e) => <div key={e.n}><h4 className="mb-3 text-lg font-black">الحلقة {e.n}: {e.title}</h4><DownloadList t={episodeTitle(t, e.n)!} /></div>)}</div>
+              ) : <DownloadList t={t} />}
             </div>
             <Share title={t.title} />
           </div>

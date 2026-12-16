@@ -1,4 +1,5 @@
 "use client";
+import { poster } from "@/lib/links";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Title } from "@/lib/catalog";
 import { useList } from "./ListProvider";
@@ -107,7 +108,7 @@ export default function Player({ t, autoPlay = false }: { t: Title; autoPlay?: b
   return (
     <div ref={box} tabIndex={0} onKeyDown={onKey} onMouseMove={wake} onTouchStart={wake} onMouseLeave={() => playing && setShow(false)}
       className={`group relative isolate select-none overflow-hidden bg-black outline-none ${fs ? "h-screen w-screen" : "aspect-video w-full rounded-3xl shadow-[0_30px_90px_-20px_rgba(0,0,0,.9)] ring-1 ring-white/10"} ${hidden ? "cursor-none" : ""}`} dir="ltr">
-      <video
+      <video poster={t.local ? poster(t.id) : undefined}
         ref={vid} src={src} playsInline preload="metadata" autoPlay={autoPlay}
         controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture={false}
         onContextMenu={(e) => e.preventDefault()}

@@ -4,16 +4,23 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
 import { useList } from "./ListProvider";
-import { CATS } from "@/lib/catalog";
+import { CATS, movies, series, type Cat } from "@/lib/catalog";
 
 const I = {
   home: <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   grid: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
   search: <path d="M10.5 3a7.5 7.5 0 1 0 4.5 13.5l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" />,
   heart: <path d="M12 21s-8-5.2-8-11a4.8 4.8 0 0 1 8-3.5A4.8 4.8 0 0 1 20 10c0 5.800-8 11-8 11Z" />,
+  film: <path d="M4 5h16v14H4zM4 9h16M4 15h16M8 5v4M16 5v4M8 15v4M16 15v4" />,
+  tv: <path d="M3 7h18v12H3zM8 3l4 4 4-4" />,
   fire: <path d="M12 2c1 3.500 5 5.500 5 10.500A5 5 0 0 1 12 22a5 5 0 0 1-5-5c0-2 1-3.500 2.200-4.600C9.500 14 11 14 11 14c0-4-1.500-6 1-12Z" />,
 };
-const Ic = ({ k, s = 24 }: { k: keyof typeof I; s?: number }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor">{I[k]}</svg>;
+const STROKE = new Set(["film", "tv"]);
+const Ic = ({ k, s = 24 }: { k: keyof typeof I; s?: number }) => STROKE.has(k)
+  ? <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">{I[k]}</svg>
+  : <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor">{I[k]}</svg>;
+
+const subCats = (items: { cat: Cat }[]) => (Object.keys(CATS) as Cat[]).filter((c) => items.some((t) => t.cat === c));
 
 export default function Header() {
   const path = usePathname();
@@ -28,20 +35,22 @@ export default function Header() {
     return () => removeEventListener("scroll", f);
   }, []);
 
-  const links = [
-    { href: "/", label: "الرئيسية" },
-    { href: "/categories", label: "التصنيفات" },
-    ...Object.entries(CATS).map(([k, v]) => ({ href: `/browse/${k}`, label: v.label })),
-    { href: "/list", label: `قائمتي${list.length ? ` (${list.length})` : ""}` },
+  const links: { href: string; label: string; k?: keyof typeof I; menu?: { href: string; label: string }[] }[] = [
+    { href: "/", label: "الرئيسية", k: "home" },
+    { href: "/movies", label: "الأفلام", k: "film", menu: [{ href: "/movies", label: "كل الأفلام" }, ...subCats(movies()).map((c) => ({ href: `/browse/${c}`, label: `أفلام ${CATS[c].label}` }))] },
+    { href: "/series", label: "المسلسلات", k: "tv", menu: [{ href: "/series", label: "كل المسلسلات" }, ...subCats(series()).map((c) => ({ href: `/browse/${c}`, label: `مسلسلات ${CATS[c].label}` }))] },
+    { href: "/categories", label: "التصنيفات", k: "grid" },
+    { href: "/top", label: "الأكثر", k: "fire" },
+    { href: "/list", label: `قائمتي${list.length ? ` (${list.length})` : ""}`, k: "heart" },
   ];
   const go = (e: React.FormEvent) => { e.preventDefault(); if (q.trim()) router.push(`/search?q=${encodeURIComponent(q.trim())}`); };
 
   // dock: 5 slots, FAB (search) in the middle
   const slots = [
     { href: "/", label: "الرئيسية", k: "home" as const, on: path === "/" },
-    { href: "/categories", label: "التصنيفات", k: "grid" as const, on: path.startsWith("/categories") || path.startsWith("/browse") },
+    { href: "/movies", label: "الأفلام", k: "film" as const, on: path.startsWith("/movies") || path.startsWith("/browse") || path.startsWith("/categories") },
     { href: "/search", label: "بحث", k: "search" as const, on: path === "/search" },
-    { href: "/top", label: "الأكثر", k: "fire" as const, on: path === "/top" },
+    { href: "/series", label: "المسلسلات", k: "tv" as const, on: path.startsWith("/series") },
     { href: "/list", label: "قائمتي", k: "heart" as const, on: path === "/list" },
   ];
   const idx = slots.findIndex((s) => s.on);
@@ -54,11 +63,31 @@ export default function Header() {
         <nav className="mx-auto hidden items-center gap-1 rounded-full glass p-1.5 lg:flex">
           {links.map((l) => {
             const on = l.href === "/" ? path === "/" : path.startsWith(l.href);
-            return <Link key={l.href} href={l.href} className={`rounded-full px-4 py-2 text-[15px] font-bold transition ${on ? "bg-white text-[#07101c]" : "text-white/80 hover:bg-white/10 hover:text-white"}`}>{l.label}</Link>;
+            return (
+              <div key={l.href} className="group/m relative">
+                <Link href={l.href} className={`flex items-center gap-2 rounded-full px-4 py-2 text-[15px] font-bold transition ${on ? "bg-white text-[#07101c]" : "text-white/80 hover:bg-white/10 hover:text-white"}`}>
+                  {l.k && <Ic k={l.k} s={17} />}{l.label}
+                  {l.menu && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="transition group-hover/m:rotate-180"><path d="m6 9 6 6 6-6" /></svg>}
+                </Link>
+                {l.menu && (
+                  <div className="invisible absolute right-0 top-full z-50 pt-3 opacity-0 transition duration-200 group-hover/m:visible group-hover/m:opacity-100">
+                    <div className="w-64 translate-y-2 rounded-3xl bg-surface/95 p-3 shadow-2xl ring-1 ring-line backdrop-blur-xl transition duration-200 group-hover/m:translate-y-0">
+                      <p className="px-3 pb-1 pt-1 text-lg font-black">{l.label}</p>
+                      <p className="mb-2 px-3 text-xs text-mut">تصفّح حسب التصنيف</p>
+                      {l.menu.map((m) => (
+                        <Link key={m.label} href={m.href} className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-[15px] font-bold text-white/85 transition hover:bg-brand/15 hover:pr-5 hover:text-brand">
+                          <i className="h-1.5 w-1.5 rounded-full bg-brand" />{m.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
           })}
         </nav>
         <form onSubmit={go} className="mr-auto hidden sm:block lg:mr-0">
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن فيلم أو تصنيف…" aria-label="بحث"
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="بحث"
             className="w-52 rounded-full glass px-5 py-2.5 text-sm outline-none transition-all focus:w-72 focus:ring-2 focus:ring-brand" />
         </form>
       </header>
