@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Art from "@/components/Art";
+import { CATS, byCat, type Cat } from "@/lib/catalog";
+
+export const metadata: Metadata = { title: "التصنيفات" };
+const HUES: Record<Cat, number> = { animation: 150, scifi: 255, nature: 195, shorts: 335 };
+const ICON: Record<Cat, string> = { animation: "🎬", scifi: "🚀", nature: "🌿", shorts: "⚡" };
+
+export default function Categories() {
+  return (
+    <main className="min-h-screen px-[5vw] pb-32 pt-28 lg:px-[4vw]">
+      <h1 className="mb-2 text-4xl font-black sm:text-6xl"><span className="grad-text">التصنيفات</span></h1>
+      <p className="mb-10 text-lg text-mut">اختر عالمك المفضل وابدأ المشاهدة.</p>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {(Object.keys(CATS) as Cat[]).map((c, i) => (
+          <Link key={c} href={`/browse/${c}`} style={{ animationDelay: `${i * 90}ms` }}
+            className="fade-up group relative block h-48 overflow-hidden rounded-3xl ring-1 ring-white/15 transition duration-500 hover:-translate-y-1 hover:ring-brand/70 sm:h-60">
+            <div className="absolute inset-0 transition duration-700 group-hover:scale-110"><Art hue={HUES[c]} big letter={CATS[c].label[0]} /></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            <span className="absolute left-5 top-5 text-4xl transition group-hover:scale-125 group-hover:rotate-6">{ICON[c]}</span>
+            <div className="absolute inset-x-0 bottom-0 p-6">
+              <h2 className="text-3xl font-black sm:text-4xl">{CATS[c].label}</h2>
+              <p className="mt-1 text-white/80">{CATS[c].blurb}</p>
+              <span className="mt-3 inline-block rounded-full glass px-4 py-1 text-sm font-bold">{byCat(c).length} أعمال ‹</span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </main>
+  );
+}

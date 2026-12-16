@@ -1,0 +1,2 @@
+# ads.txt — replace with the line Google AdSense gives you, e.g.
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
