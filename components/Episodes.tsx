@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { episodeTitle, type Title } from "@/lib/catalog";
-import { poster, watchHref } from "@/lib/links";
+import { thumb, watchHref } from "@/lib/links";
 import Thumb from "./Thumb";
 import Icon from "./Icon";
 import { useList } from "./ListProvider";
@@ -25,7 +25,7 @@ export default function Episodes({ t, current, compact = false }: { t: Title; cu
             <li key={e.n} className="fade-up" style={{ animationDelay: `${i * 70}ms` }}>
               <Link href={watchHref(t, e.n)} className={`group flex gap-4 rounded-3xl p-3 transition ${on ? "bg-brand/15 ring-2 ring-brand" : "glass hover:bg-white/10"}`}>
                 <div className={`relative aspect-video shrink-0 overflow-hidden rounded-2xl ${compact ? "w-36" : "w-40 sm:w-52"}`}>
-                  <Thumb t={et} img={t.local ? poster(`${t.id}-e${e.n}`) : undefined} className="transition duration-700 group-hover:scale-110" />
+                  <Thumb t={et} img={t.local ? thumb(`${t.id}-e${e.n}`) : undefined} className="transition duration-700 group-hover:scale-110" />
                   <span className="absolute inset-0 bg-black/25" />
                   <span className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-b from-[#ff4d8d] to-[#d81b60] text-center text-[10px] font-black leading-tight shadow-lg">الحلقة<b className="text-lg leading-none">{e.n}</b></span>
                   <span className="absolute inset-0 grid place-items-center opacity-0 transition group-hover:opacity-100">

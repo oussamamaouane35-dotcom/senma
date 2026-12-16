@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { Title } from "@/lib/catalog";
-import { poster, preview } from "@/lib/links";
+import { poster, preview, thumb } from "@/lib/links";
 import Art from "./Art";
 
 /**
@@ -11,10 +11,10 @@ import Art from "./Art";
 export default function Thumb({ t, className = "", big = false, live = false, img }: { t: Title; className?: string; big?: boolean; live?: boolean; img?: string }) {
   const [ok, setOk] = useState(false);
   const [vid, setVid] = useState(false);
-  const src = img ?? (t.local ? poster(t.id) : undefined);
+  const src = img ?? (t.local ? (big ? poster(t.id) : thumb(t.id)) : undefined);
   return (
     <div className={`absolute inset-0 ${className}`}>
-      <Art hue={t.hue} big={big} letter={t.title.trim()[0]} />
+      <Art hue={t.hue} big={big} letter={t.title.trim()[0]} still={!!src} />
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         // no load-state gating: a cached image can finish before hydration and its onLoad would be missed

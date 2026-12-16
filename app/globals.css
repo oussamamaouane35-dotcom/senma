@@ -25,7 +25,7 @@ body { font-family: var(--font-cairo), system-ui, sans-serif; min-height: 100vh;
 ::selection { background: var(--brand); color: #04120f; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-.glass { background: rgba(15, 22, 38, 0.62); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.08); }
+.glass { background: rgba(15, 22, 38, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); }
 .grad-text { background: linear-gradient(120deg, #fff 20%, var(--brand)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .fade-up { animation: fadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -40,7 +40,7 @@ body:not(.admin) { padding-bottom: 78px; }
 
 /* generative poster */
 .art { background: linear-gradient(140deg, hsl(var(--h) 75% 30%), hsl(calc(var(--h) + 70) 70% 14%) 70%, #090d1c); }
-.blob { position: absolute; border-radius: 50%; filter: blur(34px); opacity: .75; animation: float 9s ease-in-out infinite alternate; mix-blend-mode: screen; }
+.blob { position: absolute; border-radius: 50%; filter: blur(34px); opacity: .75; animation: float 9s ease-in-out infinite alternate; mix-blend-mode: screen; will-change: transform; }
 .b1 { width: 70%; aspect-ratio: 1; left: -15%; top: -25%; background: hsl(var(--h) 95% 55%); }
 .b2 { width: 55%; aspect-ratio: 1; right: -10%; bottom: -20%; background: hsl(calc(var(--h) + 90) 90% 55%); animation-duration: 12s; animation-delay: -4s; }
 .b3 { width: 35%; aspect-ratio: 1; left: 35%; top: 30%; background: hsl(calc(var(--h) + 30) 100% 70%); opacity: .45; animation-duration: 7s; }
@@ -50,7 +50,7 @@ body:not(.admin) { padding-bottom: 78px; }
 
 /* motion */
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
-.kenburns { animation: kenburns 14s ease-in-out infinite alternate; }
+.kenburns { animation: kenburns 14s ease-in-out infinite alternate; will-change: transform; }
 .rise { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
 .rise.in { opacity: 1; transform: none; }
 @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(45,245,208,.55); } 100% { box-shadow: 0 0 0 18px rgba(45,245,208,0); } }

@@ -4,6 +4,8 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 /** path to a file in /public, with the GitHub Pages base path */
 export const asset = (p: string) => BASE + p;
 export const poster = (id: string) => asset(`/posters/${id}.jpg`);
+/** 480px version for cards and strips */
+export const thumb = (id: string) => asset(`/thumbs/${id}.jpg`);
 export const preview = (id: string) => asset(`/previews/${id}.mp4`);
 
 /** works added from the admin panel only exist in the browser, so they use one static page */

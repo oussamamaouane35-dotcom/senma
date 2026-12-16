@@ -16,7 +16,7 @@ export default function Categories() {
       <div className="mb-10 grid gap-5 sm:grid-cols-2">
         {[{ href: "/movies", label: "الأفلام", n: movies().length, unit: "فيلم", img: "sprite-fright", hue: 150 }, { href: "/series", label: "المسلسلات", n: series().length, unit: "مسلسل", img: "caminandes", hue: 330 }].map((x, i) => (
           <Link key={x.href} href={x.href} style={{ animationDelay: `${i * 90}ms` }} className="fade-up group relative block h-56 overflow-hidden rounded-3xl ring-2 ring-white/15 transition duration-500 hover:-translate-y-1 hover:ring-brand sm:h-72">
-            <Art hue={x.hue} big letter={x.label[0]} />
+            <Art hue={x.hue} still />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={poster(x.img)} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />

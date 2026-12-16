@@ -9,7 +9,7 @@ export default function Backdrop({ t }: { t: Title }) {
   const [vid, setVid] = useState(false);
   return (
     <div className="kenburns absolute inset-0">
-      <Art hue={t.hue} big letter={t.title.trim()[0]} />
+      <Art hue={t.hue} big letter={t.title.trim()[0]} still={t.local} />
       {t.local && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={poster(t.id)} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" style={{ animation: "fadeIn .7s both" }} />

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import LogoMark from "./LogoMark";
 import { TITLES } from "@/lib/catalog";
-import { poster } from "@/lib/links";
+import { thumb } from "@/lib/links";
 
 const IDS = TITLES.map((t) => t.id);
 // 4 rows of posters for the 3D wall, each row offset so they don't line up
@@ -53,7 +53,7 @@ export default function Intro() {
             <div key={r} className="flex justify-center gap-4" style={{ animation: `${r % 2 ? "ciRowR" : "ciRowL"} 4.4s linear both` }}>
               {row.map((id, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={poster(id)} alt="" className="aspect-[2/3] w-[22vw] max-w-[190px] shrink-0 rounded-xl object-cover shadow-2xl ring-1 ring-white/10 sm:w-[12vw]" />
+                <img key={i} src={thumb(id)} alt="" className="aspect-[2/3] w-[22vw] max-w-[190px] shrink-0 rounded-xl object-cover shadow-2xl ring-1 ring-white/10 sm:w-[12vw]" />
               ))}
             </div>
           ))}
