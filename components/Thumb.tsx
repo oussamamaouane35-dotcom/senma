@@ -17,8 +17,8 @@ export default function Thumb({ t, className = "", big = false, live = false, im
       <Art hue={t.hue} big={big} letter={t.title.trim()[0]} />
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" loading="lazy" decoding="async" onLoad={() => setOk(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${ok ? "opacity-100" : "opacity-0"}`} />
+        // no load-state gating: a cached image can finish before hydration and its onLoad would be missed
+        <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ animation: "fadeIn .5s both" }} />
       ) : (
         <video className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${ok ? "opacity-100" : "opacity-0"}`}
           src={`${t.video}#t=${t.thumbAt}`} muted playsInline preload="metadata" aria-hidden tabIndex={-1}
