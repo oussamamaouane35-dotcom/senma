@@ -98,3 +98,27 @@ body:not(.admin) { padding-bottom: 78px; }
 .vol { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; background: linear-gradient(to right, #fff, rgba(255,255,255,.3)); outline: none; }
 .vol::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px var(--brand); cursor: pointer; }
 .vol::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; cursor: pointer; }
+
+/* dropdowns */
+@keyframes popIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+.pop-in { animation: popIn .18s cubic-bezier(.2,.8,.2,1) both; transform-origin: top; }
+
+/* landing: poster fan */
+.fan { position: relative; height: clamp(300px, 46vw, 520px); perspective: 1400px; }
+.fan-card { position: absolute; top: 50%; left: 50%; width: clamp(150px, 19vw, 260px); aspect-ratio: 2 / 3; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.12);
+  transform: translate(-50%, -50%) translateX(calc(var(--i) * clamp(78px, 11vw, 165px))) translateZ(calc(var(--d) * -60px)) rotateY(calc(var(--i) * -6deg)) scale(calc(1 - var(--d) * .07));
+  z-index: calc(10 - var(--d)); transition: transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .4s; animation: fanIn 1s calc(var(--d) * 90ms) cubic-bezier(.2,.8,.2,1) both; }
+.fan:hover .fan-card { transform: translate(-50%, -50%) translateX(calc(var(--i) * clamp(90px, 13vw, 190px))) translateZ(calc(var(--d) * -40px)) rotateY(calc(var(--i) * -3deg)) scale(calc(1 - var(--d) * .05)); }
+.fan-card:hover { box-shadow: 0 40px 80px -20px rgba(0,0,0,.9), 0 0 0 2px var(--brand), 0 0 50px -10px var(--brand); }
+@keyframes fanIn { from { opacity: 0; transform: translate(-50%, -40%) scale(.7) rotateY(0); } }
+@media (max-width: 640px) { .fan-card[data-far] { display: none; } }
+
+/* landing: marquee of collections */
+@keyframes marquee { to { transform: translateX(50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+details.faq > summary { list-style: none; cursor: pointer; }
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq[open] .faq-plus { transform: rotate(45deg); background: var(--brand); color: #04120f; }
+details.faq[open] { box-shadow: 0 0 0 1px var(--brand), 0 20px 50px -20px var(--brand); }

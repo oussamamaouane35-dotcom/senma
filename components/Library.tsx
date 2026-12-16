@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import { CATS, TITLES, type Cat, type Kind, type Title } from "@/lib/catalog";
-import { useList } from "./ListProvider";
 import Grid from "./Grid";
+import Pick from "./Pick";
 
 const SORTS = { new: "الأحدث", old: "الأقدم", az: "أبجدي" } as const;
 type Sort = keyof typeof SORTS;
@@ -14,28 +14,9 @@ const ICONS = {
   year: <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />,
 };
 
-function Pick({ icon, label, value, onChange, opts }: { icon: keyof typeof ICONS; label: string; value: string; onChange: (v: string) => void; opts: [string, string][] }) {
-  const on = value !== "";
-  return (
-    <label className={`relative flex min-w-[150px] flex-1 cursor-pointer items-center gap-3 rounded-2xl px-4 py-2.5 transition ${on ? "bg-brand/15 ring-1 ring-brand/60" : "glass hover:bg-white/10"}`}>
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={on ? "text-brand" : "text-white/70"}>{ICONS[icon]}</svg>
-      <span className="flex flex-col leading-tight">
-        <b className="text-[15px]">{label}</b>
-        <span className="text-xs text-white/55">{on ? opts.find(([v]) => v === value)?.[1] : "بدون اختيار"}</span>
-      </span>
-      <svg className="mr-auto text-white/60" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className="absolute inset-0 cursor-pointer opacity-0">
-        <option value="">الكل</option>
-        {opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-      </select>
-    </label>
-  );
-}
-
 /** films or series with a filter bar: sort, category, genre, year */
 export default function Library({ kind }: { kind: Kind }) {
-  const { custom } = useList();
-  const all = useMemo(() => [...custom, ...TITLES].filter((t) => (t.kind ?? "movie") === kind), [custom, kind]);
+  const all = useMemo(() => TITLES.filter((t) => (t.kind ?? "movie") === kind), [kind]);
   const [sort, setSort] = useState<Sort | "">("");
   const [cat, setCat] = useState("");
   const [genre, setGenre] = useState("");
@@ -52,10 +33,10 @@ export default function Library({ kind }: { kind: Kind }) {
   return (
     <>
       <div className="mx-[4vw] mb-8 flex flex-wrap items-stretch gap-3 rounded-3xl bg-surface/60 p-3 ring-1 ring-line">
-        <Pick icon="sort" label="الترتيب" value={sort} onChange={(v) => setSort(v as Sort)} opts={Object.entries(SORTS)} />
-        <Pick icon="cat" label="التصنيف" value={cat} onChange={setCat} opts={cats.map((c) => [c, CATS[c].label])} />
-        <Pick icon="genre" label="النوع" value={genre} onChange={setGenre} opts={genres.map((g) => [g, g])} />
-        <Pick icon="year" label="السنة" value={year} onChange={setYear} opts={years.map((y) => [String(y), String(y)])} />
+        <Pick icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS.sort}</svg>} label="الترتيب" value={sort} onChange={(v) => setSort(v as Sort)} opts={Object.entries(SORTS)} />
+        <Pick icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS.cat}</svg>} label="التصنيف" value={cat} onChange={setCat} opts={cats.map((c) => [c, CATS[c].label])} />
+        <Pick icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS.genre}</svg>} label="النوع" value={genre} onChange={setGenre} opts={genres.map((g) => [g, g])} />
+        <Pick icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS.year}</svg>} label="السنة" value={year} onChange={setYear} opts={years.map((y) => [String(y), String(y)])} />
         {any && <button onClick={() => { setSort(""); setCat(""); setGenre(""); setYear(""); }} className="rounded-2xl px-5 font-bold text-[#ff7aa8] transition hover:bg-white/5">مسح ✕</button>}
       </div>
       <p className="mx-[4vw] mb-5 text-sm font-bold text-mut">{items.length} {kind === "series" ? "مسلسل" : "فيلم"}</p>

@@ -8,9 +8,8 @@ import Icon from "./Icon";
 import { useList } from "./ListProvider";
 
 export default function Card({ t, rank, wide = true }: { t: Title; rank?: number; wide?: boolean }) {
-  const { has, toggle, progress, hidden } = useList();
+  const { has, toggle, progress } = useList();
   const [live, setLive] = useState(false);
-  if (hidden.includes(t.id)) return null;
   const eps = t.episodes?.length;
   const on = has(t.id);
   const p = progress[t.id];

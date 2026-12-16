@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { AD_CLIENT } from "@/lib/ads";
+import { ADBLOCK_WALL as AD_CLIENT } from "@/lib/ads";
 import Icon from "./Icon";
 
 async function detect(): Promise<boolean> {

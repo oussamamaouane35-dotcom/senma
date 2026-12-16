@@ -1,4 +1,5 @@
-const WM = "https://upload.wikimedia.org/wikipedia/commons/transcoded/";
+import { SITE } from "./site";
+
 const TV = "https://test-videos.co.uk/vids/";
 
 export type Cat = "animation" | "scifi" | "nature" | "shorts";
@@ -11,15 +12,17 @@ export const CATS: Record<Cat, { label: string; blurb: string }> = {
 };
 
 export type Kind = "movie" | "series";
-export type Ep = { n: number; title: string; en: string; runtime: string; video: string; thumbAt: number; desc: string };
+/** a watch server: another source for the same video */
+export type Server = { name: string; url: string };
+export type Ep = { n: number; season?: number; title: string; en: string; runtime: string; video: string; thumbAt: number; desc: string; img?: string; servers?: Server[] };
 
 export type Title = {
   kind?: Kind; episodes?: Ep[]; local?: boolean;
   id: string; title: string; en: string; cat: Cat; year: number; runtime: string;
-  tagline: string; desc: string; video: string; thumbAt: number; hue: number; top?: boolean; badge?: string; credits?: string[]; genres?: string[]; size?: string; files?: { q: string; url: string; size: string }[];
+  tagline: string; desc: string; video: string; img?: string; added?: string; servers?: Server[]; thumbAt: number; hue: number; top?: boolean; badge?: string; credits?: string[]; genres?: string[]; size?: string; files?: { q: string; url: string; size: string }[];
 };
 
-export const TITLES: Title[] = ([
+const BUILTIN: Title[] = ([
   { id: "caminandes", kind: "series", credits: ["إخراج: Pablo Vazquez", "إنتاج: Blender Foundation", "ترخيص CC BY 3.0"], genres: ["كوميديا", "عائلي", "مغامرة"], title: "كاميناندس", en: "Caminandes", cat: "animation", year: 2013, runtime: "3 حلقات", tagline: "لاما عنيد ضد العالم", desc: "كورو، لاما صغير وعنيد في سهول باتاغونيا، لا يعرف الاستسلام: سياج، طريق سريع، أو بطريق مشاغب… كل حلقة مغامرة مضحكة جديدة.", video: "https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4", thumbAt: 40, hue: 40, top: true, badge: "مسلسل جديد", episodes: [
     { n: 1, title: "دراما اللاما", en: "Llama Drama", runtime: "1:30", video: "https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4", thumbAt: 40, desc: "كورو يريد عبور الطريق إلى الجهة الأخرى، لكن الأمر أصعب مما يبدو." },
     { n: 2, title: "اللاما الكبير", en: "Gran Dillama", runtime: "2:26", video: "https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4", thumbAt: 50, desc: "العشب في الجهة الأخرى من السياج أشهى… وكورو مصمم على الوصول إليه." },
@@ -37,6 +40,13 @@ export const TITLES: Title[] = ([
   { id: "bunny-clip", credits: ["إنتاج: Blender Foundation"], genres: ["كوميديا", "مقطع"], title: "مقطع الأرنب", en: "Bunny Clip", cat: "shorts", year: 2008, runtime: "10 ث", tagline: "عشر ثوانٍ من الضحك", desc: "لقطة سريعة من عالم الأرنب الضخم بدقة 1080p.", video: TV + "bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_5MB.mp4", thumbAt: 3, hue: 95 },
   { id: "sintel-clip", credits: ["إنتاج: Blender Foundation"], genres: ["أكشن", "مقطع"], title: "مقطع سينتل", en: "Sintel Clip", cat: "shorts", year: 2010, runtime: "10 ث", tagline: "لحظة من قلب المعركة", desc: "مقطع قصير مليء بالحركة من فيلم سينتل.", video: TV + "sintel/mp4/h264/720/Sintel_720_10s_5MB.mp4", thumbAt: 3, hue: 260 },
 ] as Title[]).map((t) => ({ kind: "movie" as Kind, local: true, ...t }));
+
+/** built-in works + works added from the admin panel (data/site.json), minus the ones the admin hid */
+const ADDED: Title[] = (SITE.titles ?? []).map((t) => ({ kind: "movie" as Kind, cat: "shorts" as Cat, year: new Date().getFullYear(), runtime: "", tagline: "", desc: "", thumbAt: 5, hue: 200, en: "", ...(t as Partial<Title>), local: false }) as Title);
+export const ALL_TITLES: Title[] = [...ADDED, ...BUILTIN];
+export const TITLES: Title[] = ALL_TITLES.filter((t) => !SITE.hiddenTitles?.includes(t.id));
+/** newest admin additions first */
+export const RECENT: Title[] = TITLES.filter((t) => !t.local);
 
 export const byId = (id: string) => TITLES.find((t) => t.id === id);
 export const byCat = (c: Cat) => TITLES.filter((t) => t.cat === c);

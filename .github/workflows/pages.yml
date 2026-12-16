@@ -31,7 +31,8 @@ jobs:
             .cache
           key: guide-${{ github.run_id }}
           restore-keys: guide-
-      - name: Refresh the guide (keeps the last copy if a source is down)
+      - name: Refresh the guide (daily and on demand; admin edits deploy fast without it)
+        if: github.event_name != 'push'
         run: node scripts/fetch-catalog.mjs
         timeout-minutes: 40
         continue-on-error: true

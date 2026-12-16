@@ -10,7 +10,7 @@ import Icon from "./Icon";
 import DownloadList from "./DownloadList";
 import AdBlockGate from "./AdBlockGate";
 import AdBreak from "./AdBreak";
-import { ADS_ON } from "@/lib/ads";
+import { AD_BREAK as ADS_ON, SLOT } from "@/lib/ads";
 import { useList } from "./ListProvider";
 import Episodes from "./Episodes";
 import { titleHref, watchHref } from "@/lib/links";
@@ -72,7 +72,7 @@ export default function WatchView({ t, related, series, ep }: { t: Title; relate
         </div>
 
         <div className="mt-6 space-y-6">
-          <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_WATCH} />
+          <AdSlot slot={SLOT.watch} />
           {tab === "المشاهدة" ? (
             <>
               {series && <Episodes t={series} current={ep} compact />}
@@ -86,7 +86,7 @@ export default function WatchView({ t, related, series, ep }: { t: Title; relate
               <Share title={t.title} />
             </>
           )}
-          <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_WATCH2} />
+          <AdSlot slot={SLOT.watch2} />
         </div>
       </div>
       <div className="relative mt-12"><Rail title="شاهد أيضاً" items={related} /></div>

@@ -9,9 +9,8 @@ import { useList } from "./ListProvider";
 
 /** tall 2:3 poster card with year / quality / episode badges and the title under the art */
 export default function PosterCard({ t, rank, fluid = false }: { t: Title; rank?: number; fluid?: boolean }) {
-  const { has, toggle, progress, hidden } = useList();
+  const { has, toggle, progress } = useList();
   const [live, setLive] = useState(false);
-  if (hidden.includes(t.id)) return null;
   const on = has(t.id);
   const eps = t.episodes?.length;
   const p = progress[t.id];

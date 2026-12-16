@@ -2,11 +2,11 @@
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
 import AdSlot from "./AdSlot";
-import { ADS_ON } from "@/lib/ads";
+import { DOWNLOAD_GATE as ADS_ON, GATE_SECONDS, SLOT } from "@/lib/ads";
 import type { Title } from "@/lib/catalog";
 
 const LABEL: Record<string, string> = { "1080p": "Full HD", "720p": "HD", "480p": "جودة متوسطة", "360p": "توفير البيانات", "HD": "جودة عالية" };
-const WAIT = 8;
+const WAIT = GATE_SECONDS;
 
 export default function DownloadList({ t }: { t: Title }) {
   const files = t.files ?? [{ q: "HD", url: t.video, size: t.size ?? "" }];
@@ -52,7 +52,7 @@ export default function DownloadList({ t }: { t: Title }) {
           <div className="page-in w-full max-w-lg rounded-3xl bg-surface p-7 text-center ring-1 ring-white/15" onClick={(e) => e.stopPropagation()}>
             <p className="text-sm font-bold text-mut">تحميل {t.title}</p>
             <h3 className="mb-5 text-3xl font-black">{pick.q} <span className="text-brand">· {LABEL[pick.q] ?? "جودة عالية"}</span></h3>
-            <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_DOWNLOAD} className="mb-5" />
+            <AdSlot slot={SLOT.download} className="mb-5" />
             <div className="relative mx-auto mb-5 grid h-24 w-24 place-items-center">
               <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90"><circle cx="50" cy="50" r="44" fill="none" stroke="#26335a" strokeWidth="8" /><circle cx="50" cy="50" r="44" fill="none" stroke="url(#dg)" strokeWidth="8" strokeLinecap="round" strokeDasharray="276" strokeDashoffset={276 * (left / WAIT)} style={{ transition: "stroke-dashoffset 1s linear" }} /><defs><linearGradient id="dg"><stop stopColor="#2df5d0" /><stop offset="1" stopColor="#8f6bff" /></linearGradient></defs></svg>
               <b className="text-3xl font-black">{left > 0 ? left : "✓"}</b>

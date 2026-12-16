@@ -1,5 +1,5 @@
 "use client";
-import { TITLES } from "@/lib/catalog";
+import { RECENT, TITLES } from "@/lib/catalog";
 import Rail from "./Rail";
 import { useList } from "./ListProvider";
 
@@ -13,6 +13,5 @@ export function MyListRail() {
 }
 
 export function NewRail() {
-  const { custom } = useList();
-  return <Rail title="أُضيف حديثاً" items={custom} />;
+  return <Rail title="أُضيف حديثاً" items={RECENT} />;
 }

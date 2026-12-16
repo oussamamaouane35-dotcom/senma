@@ -2,7 +2,13 @@ import raw from "@/data/catalog.json";
 import type { GCard, GItem, GKind, Guide } from "./guide-types";
 
 /** server-only: the full guide. Pass `card()` results to client components, never whole items. */
-export const GUIDE = raw as unknown as Guide;
+import { SITE } from "./site";
+const RAW = raw as unknown as Guide;
+const HIDDEN = new Set(SITE.guide.hidden);
+/** the guide minus titles hidden from the admin panel */
+export const GUIDE: Guide = HIDDEN.size
+  ? { ...RAW, items: RAW.items.filter((i) => !HIDDEN.has(i.id)), lists: Object.fromEntries(Object.entries(RAW.lists).map(([k, l]) => [k, { ...l, ids: l.ids.filter((id) => !HIDDEN.has(id)) }])) }
+  : RAW;
 const BY_ID = new Map(GUIDE.items.map((i) => [i.id, i]));
 export const gItem = (id: string) => BY_ID.get(id);
 export const card = (i: GItem): GCard => ({ id: i.id, kind: i.kind, title: i.title, en: i.en, year: i.year, poster: i.poster, genres: i.genres.slice(0, 3), countries: i.countries.slice(0, 2), rating: i.rating, pop: i.pop, seasons: i.seasons });

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SLOT } from "@/lib/ads";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { GUIDE, card, gItem, similar } from "@/lib/guide";
@@ -83,7 +84,7 @@ export default async function Info({ params }: { params: Promise<{ id: string }>
             </section>
           )}
 
-          <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_RELATED} />
+          <AdSlot slot={SLOT.related} />
 
           {i.cast.length > 0 && (
             <section className="fade-up">

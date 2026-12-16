@@ -1,4 +1,5 @@
 "use client";
+import { SLOT } from "@/lib/ads";
 import { useState } from "react";
 import Link from "next/link";
 import Icon from "./Icon";
@@ -69,7 +70,7 @@ export default function TitleView({ t, related }: { t: Title; related: Title[] }
           ))}
         </div>
         {tab === "الحلقات" && isSeries && <div className="mx-[4vw]"><Episodes t={t} /></div>}
-        {tab === "ذات صلة" && <><div className="mx-[4vw] mb-6"><AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_RELATED} /></div><Rail title="قد يعجبك أيضاً" items={related} /></>}
+        {tab === "ذات صلة" && <><div className="mx-[4vw] mb-6"><AdSlot slot={SLOT.related} /></div><Rail title="قد يعجبك أيضاً" items={related} /></>}
         {tab === "التفاصيل" && (
           <dl className="mx-[4vw] grid max-w-3xl gap-3 sm:grid-cols-2">
             {[["الاسم", t.title], ["الاسم الأصلي", t.en], ["التصنيف", CATS[t.cat].label], ["السنة", String(t.year)], [isSeries ? "الحلقات" : "المدة", t.runtime], ["النوع", isSeries ? "مسلسل" : "فيلم"], ["الجودة", "HD"], ["الترخيص", "Creative Commons"]].map(([k, v]) => (
@@ -79,7 +80,7 @@ export default function TitleView({ t, related }: { t: Title; related: Title[] }
         )}
         {tab === "التحميل" && (
           <div className="mx-[4vw] max-w-5xl space-y-6">
-            <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_DOWNLOAD} />
+            <AdSlot slot={SLOT.download} />
             <div>
               <h3 className="mb-1 text-2xl font-black">تحميل {t.title}</h3>
               <p className="mb-5 text-mut">الملفات مفتوحة الترخيص ويمكنك حفظها ومشاركتها مع ذكر المصدر.</p>

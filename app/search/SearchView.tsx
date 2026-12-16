@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Grid from "@/components/Grid";
 import { CATS, search } from "@/lib/catalog";
-import { useList } from "@/components/ListProvider";
 import GuideCard from "@/components/GuideCard";
 import type { GCard, GKind } from "@/lib/guide-types";
 
@@ -14,7 +13,6 @@ const norm = (s: string) => s.toLowerCase().replace(/[أإآ]/g, "ا").replace(/
 export default function SearchView() {
   const sp = useSearchParams();
   const router = useRouter();
-  const { custom } = useList();
   const q = sp.get("q") ?? "";
   const [v, setV] = useState(q);
   useEffect(() => setV(q), [q]);
@@ -22,7 +20,7 @@ export default function SearchView() {
   useEffect(() => { fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/data/index.json`).then((r) => r.json()).then(setIndex).catch(() => {}); }, []);
   const nq = norm(q.trim());
   const guide: GCard[] = nq ? index.filter(([, , t, en]) => norm(t).includes(nq) || norm(en).includes(nq)).slice(0, 60).map(([id, kind, title, en, year, poster]) => ({ id, kind, title, en: en || undefined, year: year || undefined, poster: poster || undefined, genres: [], countries: [] })) : [];
-  const extra = q ? custom.filter((t) => (t.title + t.en + t.desc).toLowerCase().includes(q.toLowerCase())) : [];
+  const extra: never[] = [];
   return (
     <main className="min-h-screen pb-32 pt-28">
       <form onSubmit={(e) => { e.preventDefault(); router.replace(`/search?q=${encodeURIComponent(v.trim())}`); }} className="mb-8 px-[5vw] lg:px-[4vw]">
