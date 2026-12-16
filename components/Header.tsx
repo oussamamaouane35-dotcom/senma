@@ -6,6 +6,8 @@ import Logo from "./Logo";
 import { useList } from "./ListProvider";
 import { CATS, movies, series, type Cat } from "@/lib/catalog";
 
+type Menu = { href: string; label: string }[];
+
 const I = {
   home: <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   grid: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
@@ -22,7 +24,7 @@ const Ic = ({ k, s = 24 }: { k: keyof typeof I; s?: number }) => STROKE.has(k)
 
 const subCats = (items: { cat: Cat }[]) => (Object.keys(CATS) as Cat[]).filter((c) => items.some((t) => t.cat === c));
 
-export default function Header() {
+export default function Header({ guideMenus = {} }: { guideMenus?: { movie?: Menu; series?: Menu; anime?: Menu } }) {
   const path = usePathname();
   const router = useRouter();
   const { list } = useList();
@@ -37,10 +39,10 @@ export default function Header() {
 
   const links: { href: string; label: string; k?: keyof typeof I; menu?: { href: string; label: string }[] }[] = [
     { href: "/", label: "الرئيسية", k: "home" },
-    { href: "/movies", label: "الأفلام", k: "film", menu: [{ href: "/movies", label: "كل الأفلام" }, ...subCats(movies()).map((c) => ({ href: `/browse/${c}`, label: `أفلام ${CATS[c].label}` }))] },
-    { href: "/series", label: "المسلسلات", k: "tv", menu: [{ href: "/series", label: "كل المسلسلات" }, ...subCats(series()).map((c) => ({ href: `/browse/${c}`, label: `مسلسلات ${CATS[c].label}` }))] },
+    { href: "/movies", label: "الأفلام", k: "film", menu: [{ href: "/movies", label: "كل الأفلام" }, ...(guideMenus.movie ?? []), ...subCats(movies()).map((c) => ({ href: `/browse/${c}`, label: `مجاني: ${CATS[c].label}` }))] },
+    { href: "/series", label: "المسلسلات", k: "tv", menu: [{ href: "/series", label: "كل المسلسلات" }, ...(guideMenus.series ?? []), ...subCats(series()).map((c) => ({ href: `/browse/${c}`, label: `مجاني: ${CATS[c].label}` }))] },
+    ...(guideMenus.anime?.length ? [{ href: "/anime", label: "الأنمي", k: "fire" as const, menu: [{ href: "/anime", label: "كل الأنمي" }, ...guideMenus.anime] }] : []),
     { href: "/categories", label: "التصنيفات", k: "grid" },
-    { href: "/top", label: "الأكثر", k: "fire" },
     { href: "/list", label: `قائمتي${list.length ? ` (${list.length})` : ""}`, k: "heart" },
   ];
   const go = (e: React.FormEvent) => { e.preventDefault(); if (q.trim()) router.push(`/search?q=${encodeURIComponent(q.trim())}`); };

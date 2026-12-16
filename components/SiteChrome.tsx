@@ -3,8 +3,9 @@ import { usePathname } from "next/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
 
-export default function SiteChrome({ children }: { children: React.ReactNode }) {
+type Menu = { href: string; label: string }[];
+export default function SiteChrome({ children, guideMenus, note }: { children: React.ReactNode; guideMenus?: { movie?: Menu; series?: Menu; anime?: Menu }; note?: string }) {
   const admin = usePathname().startsWith("/admin");
   if (admin) return <>{children}</>;
-  return (<><Header />{children}<Footer /></>);
+  return (<><Header guideMenus={guideMenus} />{children}<Footer note={note} /></>);
 }
