@@ -126,3 +126,18 @@ details.faq[open] { box-shadow: 0 0 0 1px var(--brand), 0 20px 50px -20px var(--
 /* "now playing" equaliser in the episode list */
 @keyframes eq { 0%,100% { height: 30%; } 50% { height: 100%; } }
 .eq-bar { height: 30%; animation: eq .9s ease-in-out infinite; }
+
+/* landing: scroll hint */
+@keyframes scrollDot { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+.scroll-dot { animation: scrollDot 1.8s cubic-bezier(.6,0,.4,1) infinite; }
+
+/* landing: "choose your world" cards */
+.world { background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 14%, #0f1730), #0b1126 65%); }
+.world-poster { left: calc(var(--j) * 18%); transform: translateY(-50%) rotate(calc((var(--j) - 1) * 8deg)) translateX(calc((var(--j) - 1) * 4px)); z-index: calc(3 - var(--j)); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.world:hover .world-poster { transform: translateY(-56%) rotate(calc((var(--j) - 1) * 14deg)) translateX(calc((var(--j) - 1) * 16px)); }
+
+/* landing: carousel */
+.fan-card { animation-fill-mode: backwards !important; cursor: pointer; }
+.fan-on { box-shadow: 0 40px 80px -20px rgba(0,0,0,.9), 0 0 0 2px var(--brand), 0 0 60px -10px var(--brand) !important; }
+@keyframes fanProgress { from { width: 0; } to { width: 100%; } }
+.fan-progress { animation: fanProgress 4.5s linear both; }

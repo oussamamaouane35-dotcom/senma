@@ -3,6 +3,8 @@ import Backdrop from "@/components/Backdrop";
 import Reveal from "@/components/Reveal";
 import GuideRail from "@/components/GuideRail";
 import Social from "@/components/Social";
+import PosterFan from "@/components/PosterFan";
+import Icon from "@/components/Icon";
 import { TITLES, byId, type Title } from "@/lib/catalog";
 import { GUIDE, card, gList, gKind } from "@/lib/guide";
 import { SITE } from "@/lib/site";
@@ -34,6 +36,7 @@ const BLURB: Record<string, string> = {
   anime: "أشهر مسلسلات الأنمي من المغامرات إلى الخيال.",
 };
 
+const TONES = ["#2df5d0", "#8f6bff", "#ff4d8d", "#f5c84c", "#5b8cff", "#3ef08f", "#ff8a3d", "#c86bff", "#4dd8ff", "#ff6b8a"];
 const FAN_IDS = ["tears-of-steel", "cosmos-laundromat", "caminandes", "sintel", "sprite-fright", "big-buck-bunny", "elephants-dream"];
 
 export default function Landing() {
@@ -49,7 +52,7 @@ export default function Landing() {
   return (
     <main className="overflow-hidden">
       {/* hero */}
-      <section className="relative grid min-h-[100svh] place-items-center px-[5vw] pb-16 pt-28 text-center">
+      <section className="relative grid min-h-[100svh] place-items-center px-[5vw] pb-20 pt-28 text-center">
         <div className="absolute inset-0"><Backdrop t={heroT} /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-bg/40" />
         <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_100%,color-mix(in_srgb,var(--brand2)_35%,transparent),transparent)]" />
@@ -65,10 +68,11 @@ export default function Landing() {
             </Link>
             <Link href="/home/" className="rounded-full glass px-8 py-4 text-lg font-bold transition hover:bg-white/15">{L.cta2}</Link>
           </div>
+          <a href="#features" aria-label="اكتشف المزيد" className="fade-up mx-auto mt-12 flex w-fit flex-col items-center gap-2 text-white/70 transition hover:text-white" style={{ animationDelay: "600ms" }}>
+            <span className="flex h-11 w-7 justify-center rounded-full border-2 border-current pt-2"><i className="scroll-dot h-2 w-1 rounded-full bg-brand" /></span>
+            <span className="text-[11px] font-bold tracking-widest">اكتشف</span>
+          </a>
         </div>
-        <a href="#features" aria-label="المزيد" className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 animate-bounce text-white/70">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m6 9 6 6 6-6" /></svg>
-        </a>
       </section>
 
       {/* features */}
@@ -93,21 +97,28 @@ export default function Landing() {
         <section className="mx-auto mt-24 max-w-6xl px-[5vw]">
           <Reveal><h2 className="mb-2 text-center text-3xl font-black sm:text-5xl">اختر <span className="grad-text">عالمك</span></h2>
             <p className="mb-10 text-center text-lg text-mut">أقسام لكل ذوق، من هوليوود إلى إسطنبول وسيول وطوكيو.</p></Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {lists.map(([k, l], i) => {
-              const pics = gList(k, 20).filter((x) => x.poster).slice(0, 3);
+              const pics = gList(k, 40).filter((x) => x.poster && !/\.svg/i.test(x.poster)).slice(0, 3);
+              const tone = TONES[i % TONES.length];
+              const ic = l.kind === "anime" ? "anime" : l.kind === "series" ? "tv" : "film";
               return (
-                <Reveal key={k} delay={(i % 4) * 70}>
-                  <Link href={`/collection/${k}/`} className="group relative flex h-full min-h-44 flex-col justify-end overflow-hidden rounded-3xl bg-surface p-5 ring-1 ring-white/10 transition duration-500 hover:-translate-y-1.5 hover:ring-brand">
-                    <div className="absolute inset-0 flex opacity-35 transition duration-700 group-hover:scale-110 group-hover:opacity-60">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {pics.map((x) => <img key={x.id} src={x.poster} alt="" loading="lazy" className="h-full min-w-0 flex-1 object-cover" />)}
+                <Reveal key={k} delay={(i % 3) * 80}>
+                  <Link href={`/collection/${k}/`} style={{ "--tone": tone } as React.CSSProperties}
+                    className="world group relative flex h-52 overflow-hidden rounded-[1.75rem] p-5 ring-1 ring-white/10 transition duration-500 hover:-translate-y-2 hover:ring-[var(--tone)]">
+                    <i className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[var(--tone)] opacity-25 blur-3xl transition duration-700 group-hover:opacity-50" />
+                    <div className="relative z-10 flex w-[54%] flex-col">
+                      <span className="grid h-11 w-11 place-items-center rounded-2xl text-[#04120f] shadow-[0_8px_24px_-8px_var(--tone)]" style={{ background: "var(--tone)" }}><Icon n={ic} size={22} /></span>
+                      <h3 className="mt-3 text-xl font-black leading-snug">{l.label}</h3>
+                      <p className="mt-1 line-clamp-2 text-[13px] leading-6 text-white/65">{BLURB[k] ?? ""}</p>
+                      <span className="mt-auto flex items-center gap-1.5 text-sm font-black" style={{ color: "var(--tone)" }}>{l.ids.length} عمل<Icon n="chevron" size={16} /></span>
                     </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b1126] via-[#0b1126]/85 to-[#0b1126]/30" />
-                    <div className="relative">
-                      <h3 className="text-xl font-black transition group-hover:text-brand">{l.label}</h3>
-                      <p className="mt-1.5 text-sm leading-6 text-white/70">{BLURB[k] ?? `${l.ids.length} عمل`}</p>
-                      <span className="mt-3 inline-block text-xs font-black text-brand">{l.ids.length} عمل ‹</span>
+                    <div className="world-stack absolute bottom-0 left-2 top-0 w-[40%]">
+                      {pics.map((x, j) => (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img key={x.id} src={x.poster} alt="" loading="lazy" style={{ "--j": j } as React.CSSProperties}
+                          className="world-poster absolute top-1/2 aspect-[2/3] w-[62%] rounded-xl object-cover shadow-[0_14px_30px_-8px_rgba(0,0,0,.9)] ring-1 ring-white/15" />
+                      ))}
                     </div>
                   </Link>
                 </Reveal>
@@ -129,22 +140,7 @@ export default function Landing() {
         <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_50%,color-mix(in_srgb,var(--brand2)_30%,transparent),transparent)]" />
         <Reveal><h2 className="relative mb-3 text-center text-3xl font-black sm:text-5xl">{L.fanTitle}</h2>
           <p className="relative mx-auto mb-6 max-w-2xl text-center text-lg leading-8 text-mut">{L.fanText}</p></Reveal>
-        <div className="fan relative">
-          {fan.map((t, k) => {
-            const i = k - Math.floor(fan.length / 2), d = Math.abs(i);
-            return (
-              <Link key={t.id} href={`/title/${t.id}/`} className="fan-card group" data-far={d >= 3 ? "" : undefined} style={{ "--i": i, "--d": d } as React.CSSProperties}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumb(t.id)} alt={t.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-4 text-center">
-                  <p className="text-[10px] font-black tracking-[0.3em] text-white/70">{SITE.brand.latin}</p>
-                  <h3 className="text-2xl font-black leading-tight drop-shadow-[0_3px_12px_rgba(0,0,0,.9)] sm:text-3xl">{t.title}</h3>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        <PosterFan brand={SITE.brand.latin} items={fan.map((t) => ({ id: t.id, title: t.title, en: t.en, year: t.year, runtime: t.runtime, genres: t.genres, kind: t.kind }))} />
         {stats.length > 0 && (
           <div className="relative mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
             {stats.map((s, i) => (
