@@ -14,13 +14,21 @@ export const CATS: Record<Cat, { label: string; blurb: string }> = {
 export type Kind = "movie" | "series";
 /** a watch server: another source for the same video */
 export type Server = { name: string; url: string };
-export type Ep = { n: number; season?: number; title: string; en: string; runtime: string; video: string; thumbAt: number; desc: string; img?: string; servers?: Server[] };
+/** `k` = position in the whole series (1-based); used in links and saved progress, since `n` restarts each season */
+export type Ep = { k?: number; n: number; season?: number; title: string; en: string; runtime: string; video: string; thumbAt: number; desc: string; img?: string; servers?: Server[] };
 
 export type Title = {
   kind?: Kind; episodes?: Ep[]; local?: boolean;
   id: string; title: string; en: string; cat: Cat; year: number; runtime: string;
   tagline: string; desc: string; video: string; img?: string; added?: string; servers?: Server[]; thumbAt: number; hue: number; top?: boolean; badge?: string; credits?: string[]; genres?: string[]; size?: string; files?: { q: string; url: string; size: string }[];
 };
+
+/** order episodes by season then number, and give each its series-wide position `k` */
+function withK(t: Title): Title {
+  if (!t.episodes?.length) return t;
+  const eps = [...t.episodes].sort((a, b) => (a.season ?? 1) - (b.season ?? 1) || a.n - b.n).map((e, i) => ({ thumbAt: 5, en: "", desc: "", runtime: "", ...(e as Partial<Ep>), k: i + 1 }) as Ep);
+  return { ...t, episodes: eps };
+}
 
 const BUILTIN: Title[] = ([
   { id: "caminandes", kind: "series", credits: ["إخراج: Pablo Vazquez", "إنتاج: Blender Foundation", "ترخيص CC BY 3.0"], genres: ["كوميديا", "عائلي", "مغامرة"], title: "كاميناندس", en: "Caminandes", cat: "animation", year: 2013, runtime: "3 حلقات", tagline: "لاما عنيد ضد العالم", desc: "كورو، لاما صغير وعنيد في سهول باتاغونيا، لا يعرف الاستسلام: سياج، طريق سريع، أو بطريق مشاغب… كل حلقة مغامرة مضحكة جديدة.", video: "https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4", thumbAt: 40, hue: 40, top: true, badge: "مسلسل جديد", episodes: [
@@ -39,10 +47,10 @@ const BUILTIN: Title[] = ([
   { id: "flower", credits: ["ترخيص CC0"], genres: ["طبيعة", "تصوير"], title: "زهرة الربيع", en: "Flower", cat: "nature", year: 2019, runtime: "6 ث", tagline: "جمال في لقطة واحدة", desc: "لقطة مقرّبة لزهرة في أول ساعات الصباح، بألوان نابضة وتفاصيل دقيقة.", video: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", thumbAt: 2, hue: 340 },
   { id: "bunny-clip", credits: ["إنتاج: Blender Foundation"], genres: ["كوميديا", "مقطع"], title: "مقطع الأرنب", en: "Bunny Clip", cat: "shorts", year: 2008, runtime: "10 ث", tagline: "عشر ثوانٍ من الضحك", desc: "لقطة سريعة من عالم الأرنب الضخم بدقة 1080p.", video: TV + "bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_5MB.mp4", thumbAt: 3, hue: 95 },
   { id: "sintel-clip", credits: ["إنتاج: Blender Foundation"], genres: ["أكشن", "مقطع"], title: "مقطع سينتل", en: "Sintel Clip", cat: "shorts", year: 2010, runtime: "10 ث", tagline: "لحظة من قلب المعركة", desc: "مقطع قصير مليء بالحركة من فيلم سينتل.", video: TV + "sintel/mp4/h264/720/Sintel_720_10s_5MB.mp4", thumbAt: 3, hue: 260 },
-] as Title[]).map((t) => ({ kind: "movie" as Kind, local: true, ...t }));
+] as Title[]).map((t) => ({ kind: "movie" as Kind, local: true, ...t })).map(withK);
 
 /** built-in works + works added from the admin panel (data/site.json), minus the ones the admin hid */
-const ADDED: Title[] = (SITE.titles ?? []).map((t) => ({ kind: "movie" as Kind, cat: "shorts" as Cat, year: new Date().getFullYear(), runtime: "", tagline: "", desc: "", thumbAt: 5, hue: 200, en: "", ...(t as Partial<Title>), local: false }) as Title);
+const ADDED: Title[] = (SITE.titles ?? []).map((t) => withK({ kind: "movie" as Kind, cat: "shorts" as Cat, year: new Date().getFullYear(), runtime: "", tagline: "", desc: "", thumbAt: 5, hue: 200, en: "", ...(t as Partial<Title>), local: false } as Title));
 export const ALL_TITLES: Title[] = [...ADDED, ...BUILTIN];
 export const TITLES: Title[] = ALL_TITLES.filter((t) => !SITE.hiddenTitles?.includes(t.id));
 /** newest admin additions first */
@@ -60,7 +68,10 @@ export const movies = () => TITLES.filter((t) => t.kind !== "series");
 export const series = () => TITLES.filter((t) => t.kind === "series");
 export const KIND_LABEL: Record<Kind, string> = { movie: "فيلم", series: "مسلسل" };
 /** a playable Title for one episode of a series */
-export const episodeTitle = (t: Title, n: number): Title | undefined => {
-  const e = t.episodes?.find((x) => x.n === n);
-  return e && { ...t, id: `${t.id}-e${n}`, title: `${t.title} · الحلقة ${n}`, en: `${t.en} — ${e.en}`, video: e.video, thumbAt: e.thumbAt, runtime: e.runtime, desc: e.desc, files: undefined, size: undefined, episodes: undefined };
+export const episodeTitle = (t: Title, k: number): Title | undefined => {
+  const e = t.episodes?.find((x) => x.k === k);
+  if (!e) return undefined;
+  const label = `${seasonsOf(t).length > 1 ? `الموسم ${e.season ?? 1} · ` : ""}الحلقة ${e.n}`;
+  return { ...t, id: `${t.id}-e${k}`, title: `${t.title} · ${label}`, en: [t.en, e.en].filter(Boolean).join(" — "), video: e.video, img: e.img || t.img, servers: e.servers, thumbAt: e.thumbAt, runtime: e.runtime, desc: e.desc || t.desc, files: undefined, size: undefined, episodes: undefined };
 };
+export const seasonsOf = (t: Title) => [...new Set((t.episodes ?? []).map((e) => e.season ?? 1))].sort((a, b) => a - b);

@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
-import { AVATARS, avatarEmoji, useList } from "./ListProvider";
+import { useList } from "./ListProvider";
+import Avatar from "./Avatar";
 import Drawer from "./Drawer";
 import { SITE } from "@/lib/site";
 import { CATS, movies, series, type Cat } from "@/lib/catalog";
@@ -110,9 +111,7 @@ export default function Header({ guideMenus = {} }: { guideMenus?: { movie?: Men
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن فيلم أو مسلسل…" aria-label="بحث"
             className="w-52 rounded-full glass px-5 py-2.5 text-sm outline-none transition-all focus:w-72 focus:ring-2 focus:ring-brand" />
         </form>
-        <Link href="/profiles/" aria-label="الملف الشخصي" title={profile?.name ?? "الملفات الشخصية"}
-          className="mr-auto grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-xl ring-2 ring-white/20 transition hover:scale-110 hover:ring-brand sm:mr-0"
-          style={{ background: profile ? AVATARS[profile.c % AVATARS.length] : "rgba(255,255,255,.1)" }}>{profile ? avatarEmoji(profile) : "👤"}</Link>
+        <Link href="/profiles/" aria-label="الملف الشخصي" title={profile?.name ?? "الملفات الشخصية"} className="mr-auto shrink-0 rounded-[14px] ring-2 ring-white/20 transition hover:scale-110 hover:ring-brand sm:mr-0"><Avatar p={profile} size={42} /></Link>
         </>}
       </header>
 

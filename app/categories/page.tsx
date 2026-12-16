@@ -1,3 +1,4 @@
+import Icon, { type IconName } from "@/components/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Art from "@/components/Art";
@@ -7,7 +8,7 @@ import { GUIDE, gList } from "@/lib/guide";
 
 export const metadata: Metadata = { title: "التصنيفات" };
 const HUES: Record<Cat, number> = { animation: 150, scifi: 255, nature: 195, shorts: 335 };
-const ICON: Record<Cat, string> = { animation: "🎬", scifi: "🚀", nature: "🌿", shorts: "⚡" };
+const ICON: Record<Cat, IconName> = { animation: "film", scifi: "rocket", nature: "leaf", shorts: "bolt" };
 
 export default function Categories() {
   return (
@@ -58,7 +59,7 @@ export default function Categories() {
             className="fade-up group relative block h-48 overflow-hidden rounded-3xl ring-1 ring-white/15 transition duration-500 hover:-translate-y-1 hover:ring-brand/70 sm:h-60">
             <div className="absolute inset-0 transition duration-700 group-hover:scale-110"><Art hue={HUES[c]} big letter={CATS[c].label[0]} /></div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            <span className="absolute left-5 top-5 text-4xl transition group-hover:scale-125 group-hover:rotate-6">{ICON[c]}</span>
+            <span className="absolute left-5 top-5 grid h-12 w-12 place-items-center rounded-2xl bg-white/15 backdrop-blur transition group-hover:scale-110 group-hover:rotate-6"><Icon n={ICON[c]} size={26} /></span>
             <div className="absolute inset-x-0 bottom-0 p-6">
               <h2 className="text-3xl font-black sm:text-4xl">{CATS[c].label}</h2>
               <p className="mt-1 text-white/80">{CATS[c].blurb}</p>

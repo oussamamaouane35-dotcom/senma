@@ -1,17 +1,18 @@
 import Link from "next/link";
+import Icon, { type IconName } from "./Icon";
 import type { GKind } from "@/lib/guide-types";
 import { KIND_AR } from "@/lib/guide-types";
 import { card, gKind, listsOf } from "@/lib/guide";
 import GuideLibrary from "./GuideLibrary";
 
 /** a films / series / anime page: header, collection chips, free section (children), full filterable guide */
-export default function SectionPage({ kind, title, icon, blurb, children }: { kind: GKind; title: string; icon: string; blurb: string; children?: React.ReactNode }) {
+export default function SectionPage({ kind, title, icon, blurb, children }: { kind: GKind; title: string; icon: IconName; blurb: string; children?: React.ReactNode }) {
   const items = gKind(kind).map(card);
   const lists = listsOf(kind);
   return (
     <main className="pb-32 pt-28">
       <div className="mx-[4vw] mb-6 flex items-center gap-4 rounded-3xl bg-surface/60 p-5 ring-1 ring-line">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand2 text-2xl">{icon}</span>
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand2 text-[#04120f]"><Icon n={icon} size={28} /></span>
         <div>
           <p className="text-[11px] font-black tracking-[0.35em] text-white/45">DISCOVER</p>
           <h1 className="text-3xl font-black sm:text-4xl"><span className="grad-text">{title}</span></h1>

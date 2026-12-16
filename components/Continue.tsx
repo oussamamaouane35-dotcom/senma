@@ -5,7 +5,7 @@ import { useList } from "./ListProvider";
 
 export function ContinueRail() {
   const { progress } = useList();
-  return <Rail title="تابع المشاهدة" wide items={TITLES.filter((t) => [t.id, ...(t.episodes ?? []).map((e) => `${t.id}-e${e.n}`)].some((k) => progress[k] && progress[k] < 96))} />;
+  return <Rail title="تابع المشاهدة" wide items={TITLES.filter((t) => [t.id, ...(t.episodes ?? []).map((e) => `${t.id}-e${e.k}`)].some((k) => progress[k] && progress[k] < 96))} />;
 }
 export function MyListRail() {
   const { list } = useList();

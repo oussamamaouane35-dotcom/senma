@@ -4,7 +4,7 @@ import WatchView from "@/components/WatchView";
 import { TITLES, byId, episodeTitle, series } from "@/lib/catalog";
 
 export function generateStaticParams() {
-  return series().flatMap((t) => (t.episodes ?? []).map((e) => ({ id: t.id, n: String(e.n) })));
+  return series().flatMap((t) => (t.episodes ?? []).map((e) => ({ id: t.id, n: String(e.k) })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string; n: string }> }): Promise<Metadata> {

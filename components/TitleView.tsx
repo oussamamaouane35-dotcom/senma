@@ -14,16 +14,16 @@ import AdSlot from "./AdSlot";
 import Share from "./Share";
 import { useList } from "./ListProvider";
 
-const TABS = ["الحلقات", "ذات صلة", "التحميل", "التفاصيل"] as const;
+const TABS = ["المواسم والحلقات", "ذات صلة", "التحميل", "التفاصيل"] as const;
 const D = (n: number) => ({ animationDelay: `${n}ms` });
 
 export default function TitleView({ t, related }: { t: Title; related: Title[] }) {
   const isSeries = t.kind === "series" && !!t.episodes?.length;
-  const tabs = TABS.filter((x) => x !== "الحلقات" || isSeries);
-  const [tab, setTab] = useState<(typeof TABS)[number]>(isSeries ? "الحلقات" : "ذات صلة");
+  const tabs = TABS.filter((x) => x !== "المواسم والحلقات" || isSeries);
+  const [tab, setTab] = useState<(typeof TABS)[number]>(isSeries ? "المواسم والحلقات" : "ذات صلة");
   const { has, toggle, progress } = useList();
   const on = has(t.id);
-  const nextEp = isSeries ? (t.episodes!.find((e) => (progress[`${t.id}-e${e.n}`] ?? 0) < 96) ?? t.episodes![0]).n : undefined;
+  const nextEp = isSeries ? (t.episodes!.find((e) => (progress[`${t.id}-e${e.k}`] ?? 0) < 96) ?? t.episodes![0]).k : undefined;
   const p = isSeries ? progress[`${t.id}-e${nextEp}`] : progress[t.id];
   const play = watchHref(t, nextEp);
 
@@ -62,14 +62,14 @@ export default function TitleView({ t, related }: { t: Title; related: Title[] }
       </section>
 
       <section className="relative z-10 -mt-24 pb-10 lg:-mt-28">
-        <div className="mx-[4vw] mb-8 flex gap-7 border-b border-line">
+        <div className="no-scrollbar mx-[4vw] mb-8 flex gap-6 overflow-x-auto border-b border-line sm:gap-7">
           {tabs.map((x) => (
-            <button key={x} onClick={() => setTab(x)} className={`relative pb-3 text-xl font-black transition ${tab === x ? "text-brand" : "text-white/55 hover:text-white"}`}>
+            <button key={x} onClick={() => setTab(x)} className={`relative shrink-0 whitespace-nowrap pb-3 text-lg font-black transition sm:text-xl ${tab === x ? "text-brand" : "text-white/55 hover:text-white"}`}>
               {x}{tab === x && <i className="absolute inset-x-0 -bottom-px h-[3px] rounded bg-brand" />}
             </button>
           ))}
         </div>
-        {tab === "الحلقات" && isSeries && <div className="mx-[4vw]"><Episodes t={t} /></div>}
+        {tab === "المواسم والحلقات" && isSeries && <div className="mx-[4vw]"><Episodes t={t} /></div>}
         {tab === "ذات صلة" && <><div className="mx-[4vw] mb-6"><AdSlot slot={SLOT.related} /></div><Rail title="قد يعجبك أيضاً" items={related} /></>}
         {tab === "التفاصيل" && (
           <dl className="mx-[4vw] grid max-w-3xl gap-3 sm:grid-cols-2">
@@ -85,7 +85,7 @@ export default function TitleView({ t, related }: { t: Title; related: Title[] }
               <h3 className="mb-1 text-2xl font-black">تحميل {t.title}</h3>
               <p className="mb-5 text-mut">الملفات مفتوحة الترخيص ويمكنك حفظها ومشاركتها مع ذكر المصدر.</p>
               {isSeries ? (
-                <div className="space-y-8">{t.episodes!.map((e) => <div key={e.n}><h4 className="mb-3 text-lg font-black">الحلقة {e.n}: {e.title}</h4><DownloadList t={episodeTitle(t, e.n)!} /></div>)}</div>
+                <div className="space-y-8">{t.episodes!.map((e) => <div key={e.k}><h4 className="mb-3 text-lg font-black">{episodeTitle(t, e.k!)!.title.split(" · ").slice(1).join(" · ")}{e.title ? `: ${e.title}` : ""}</h4><DownloadList t={episodeTitle(t, e.k!)!} /></div>)}</div>
               ) : <DownloadList t={t} />}
             </div>
             <Share title={t.title} />

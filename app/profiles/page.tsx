@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AVATARS, avatarEmoji, useList, type Profile } from "@/components/ListProvider";
+import { AVATARS, useList, type Profile } from "@/components/ListProvider";
+import Avatar from "@/components/Avatar";
+import Icon from "@/components/Icon";
 
 /** "who's watching?" — profiles live on this device only (no accounts, no passwords) */
 export default function Profiles() {
@@ -33,10 +35,9 @@ export default function Profiles() {
           {profiles.map((p, i) => (
             <div key={p.id} className="fade-up group flex w-28 flex-col items-center gap-3 sm:w-36" style={{ animationDelay: `${150 + i * 80}ms` }}>
               <button onClick={() => (edit ? setForm(p) : go(p))} aria-label={p.name}
-                className={`relative grid aspect-square w-full place-items-center rounded-[2rem] text-5xl shadow-[0_20px_50px_-15px_rgba(0,0,0,.8)] ring-4 transition duration-300 group-hover:-translate-y-2 group-hover:scale-105 sm:text-6xl ${profile?.id === p.id ? "ring-white" : "ring-transparent group-hover:ring-white/70"}`}
-                style={{ background: `linear-gradient(145deg, ${AVATARS[p.c % AVATARS.length]}, color-mix(in srgb, ${AVATARS[p.c % AVATARS.length]} 45%, #0b1126))` }}>
-                {avatarEmoji(p)}
-                {edit && <span className="absolute inset-0 grid place-items-center rounded-[2rem] bg-black/55 text-3xl">✎</span>}
+                className={`relative block w-full rounded-[2rem] shadow-[0_20px_50px_-15px_rgba(0,0,0,.8)] ring-4 transition duration-300 group-hover:-translate-y-2 group-hover:scale-105 ${profile?.id === p.id ? "ring-white" : "ring-transparent group-hover:ring-white/70"}`}>
+                <Avatar p={p} fluid radius="2rem" />
+                {edit && <span className="absolute inset-0 grid place-items-center rounded-[2rem] bg-black/55"><Icon n="edit" size={34} /></span>}
               </button>
               <b className="line-clamp-1 text-lg">{p.name}</b>
             </div>
@@ -44,7 +45,7 @@ export default function Profiles() {
           {profiles.length < 6 && (
             <div className="fade-up flex w-28 flex-col items-center gap-3 sm:w-36" style={{ animationDelay: `${150 + profiles.length * 80}ms` }}>
               <button onClick={newProfile} aria-label="إضافة ملف"
-                className="grid aspect-square w-full place-items-center rounded-[2rem] border-2 border-dashed border-white/30 text-5xl text-white/60 transition hover:-translate-y-2 hover:border-brand hover:text-brand">+</button>
+                className="grid aspect-square w-full place-items-center rounded-[2rem] border-2 border-dashed border-white/30 text-white/60 transition hover:-translate-y-2 hover:border-brand hover:text-brand"><Icon n="plus" size={44} /></button>
               <b className="text-lg text-mut">إضافة</b>
             </div>
           )}
@@ -64,8 +65,8 @@ export default function Profiles() {
             <div className="mb-5 grid grid-cols-4 gap-3">
               {AVATARS.map((c, i) => (
                 <button type="button" key={c} onClick={() => setForm({ ...form, c: i })} aria-label={`صورة ${i + 1}`}
-                  className={`grid aspect-square place-items-center rounded-2xl text-3xl transition ${form.c === i ? "scale-110 ring-4 ring-white" : "opacity-70 hover:opacity-100"}`} style={{ background: c }}>
-                  {avatarEmoji({ ...form, c: i })}
+                  className={`rounded-2xl transition ${form.c === i ? "scale-110 ring-4 ring-white" : "opacity-60 hover:opacity-100"}`}>
+                  <Avatar p={{ ...form, c: i }} fluid radius="1rem" />
                 </button>
               ))}
             </div>

@@ -3,8 +3,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 export type Profile = { id: string; name: string; c: number; kid?: boolean };
 export const AVATARS = ["#2df5d0", "#8f6bff", "#ff4d8d", "#ffb547", "#5b8cff", "#3ef08f", "#ff6b4a", "#f5c84c"];
-const EMOJI = ["😎", "🦊", "🐼", "🦁", "🐯", "🐸", "🦄", "🐙"];
-export const avatarEmoji = (p: Profile) => EMOJI[p.c % EMOJI.length];
 
 type Ctx = {
   list: string[];

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "المسلسلات", description: "�
 
 export default function Page() {
   return (
-    <SectionPage kind="series" title="المسلسلات" icon="📺" blurb="مسلسلات عالمية وعربية وتركية وكورية، ومسلسلات مجانية تشاهدها هنا.">
+    <SectionPage kind="series" title="المسلسلات" icon="tv" blurb="مسلسلات عالمية وعربية وتركية وكورية، ومسلسلات مجانية تشاهدها هنا.">
       <Rail title="شاهد مجاناً على سينما برو" items={series()} />
     </SectionPage>
   );
